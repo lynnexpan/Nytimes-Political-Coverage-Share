@@ -1,0 +1,7 @@
+# Files over GitHub's 100 MB limit
+nyt-metadata.csv
+archive.zip
+nyt_slim.csv.gz
+
+# macOS
+.DS_Store
