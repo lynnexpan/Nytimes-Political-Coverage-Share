@@ -1,33 +1,40 @@
 # Are We Becoming More Political? NYT Coverage, 2000–2023
 
-DSCC 275 final project. Did the share of New York Times coverage devoted to politics change after Donald Trump entered politics (campaign announced June 2015)?
+This project measures the share of New York Times articles that are about politics each month, from January 2000 to April 2023. It forecasts what that share would have been after June 2015 (when Donald Trump announced his campaign) if nothing had changed, using SARIMAX and Prophet models, and compares the forecast with what actually happened.
 
-## Approach
+All of the code is in one Jupyter notebook: `nyt_politics_analysis_v4.ipynb`.
 
-1. Flag each article as political from its NYT subject and organization tags (12 core politics tags).
-2. Build a monthly series: political articles as a share of tagged news articles, January 2000 – April 2023.
-3. Fit SARIMAX models on January 2000 – May 2015, pick the best on two holdout periods, and forecast June 2015 onward as a "no-change" counterfactual.
-4. Repeat with Prophet and compare SARIMAX, Prophet and a naive forecast (RMSE, MAE, MSE).
-5. Refit on all data and forecast to December 2028.
+## Files
 
-All steps and results are in [`nyt_politics_analysis.ipynb`](nyt_politics_analysis.ipynb).
+| File | What it is |
+|---|---|
+| `nyt_politics_analysis_v4.ipynb` | the analysis notebook |
+| `nyt-metadata.csv` | raw NYT Archive API metadata (about 2.2 million articles, 4.6 GB); not included because of its size |
+| `nyt_slim.csv.gz` | smaller cleaned copy of the raw file (about 150 MB), created by the notebook |
 
-## Data
+## Requirements
 
-The dataset is in the [`data/`](data/) folder: all 2,190,891 articles (January 2000 – May 2025), one row per article, split into 5 files (`nyt_slim_part1.csv.gz` to `nyt_slim_part5.csv.gz`) so each file fits on GitHub. The notebook loads these directly, so no download is needed.
+- Python 3
+- Jupyter (Notebook or JupyterLab)
+- These packages:
 
-It comes from the Kaggle dataset [NYT Articles: 2.1M+ (2000-Present)](https://www.kaggle.com/datasets/aryansingh0909/nyt-articles-21m-2000-present) (NYT Archive API metadata). The original `nyt-metadata.csv` is 4.6 GB, too large for GitHub, so we keep only the columns the analysis needs: `headline, keywords, pub_date, document_type, news_desk, section_name, type_of_material, _id, subsection_name`.
-
-To rebuild the `data/` files from the original: download the Kaggle dataset, put `nyt-metadata.csv` in this folder, delete the `data/` folder, and run the notebook (the first step takes a few minutes).
+```
+pip install numpy pandas matplotlib statsmodels prophet jupyter
+```
 
 ## How to run
 
-Install the packages:
+1. Put the notebook and the data in the same folder. Use either:
+   - `nyt_slim.csv.gz` (fastest), or
+   - `nyt-metadata.csv`, the raw file. The notebook creates `nyt_slim.csv.gz` from it the first time it runs, which takes several minutes.
+2. Open the notebook in Jupyter from that folder.
+3. Choose **Kernel → Restart & Run All**.
 
-```
-pip install pandas numpy matplotlib statsmodels prophet
-```
+If `nyt_slim.csv.gz` is already in the folder, the notebook skips the preprocessing step and does not need the raw file. To rebuild it from the raw file, delete `nyt_slim.csv.gz` before running.
 
-Then open `nyt_politics_analysis.ipynb` and run all cells.
+After preprocessing, the rest of the notebook takes a few minutes to run, mostly to fit the models.
 
-The notebook shows plots but does not save any image files. We saved figures manually.
+## Notes
+
+- Prophet's results can differ slightly between Prophet versions, so its holdout scores and forecasts may not match the saved outputs exactly. Everything else, including the SARIMAX results, should match.
+- The notebook prints progress tables and shows all plots inline. It does not write any files except `nyt_slim.csv.gz`.
