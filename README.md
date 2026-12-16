@@ -14,12 +14,11 @@ All steps and results are in [`nyt_politics_analysis.ipynb`](nyt_politics_analys
 
 ## Data
 
-The raw data is too large for GitHub, so download it yourself:
+The dataset is in the [`data/`](data/) folder: all 2,190,891 articles (January 2000 – May 2025), one row per article, split into 5 files (`nyt_slim_part1.csv.gz` to `nyt_slim_part5.csv.gz`) so each file fits on GitHub. The notebook loads these directly, so no download is needed.
 
-1. Download the Kaggle dataset [NYT Articles: 2.1M+ (2000-Present)](https://www.kaggle.com/datasets/aryansingh0909/nyt-articles-21m-2000-present) (NYT Archive API metadata, about 2.2M articles).
-2. Unzip it and put `nyt-metadata.csv` (4.6 GB) in this folder, next to the notebook.
+It comes from the Kaggle dataset [NYT Articles: 2.1M+ (2000-Present)](https://www.kaggle.com/datasets/aryansingh0909/nyt-articles-21m-2000-present) (NYT Archive API metadata). The original `nyt-metadata.csv` is 4.6 GB, too large for GitHub, so we keep only the columns the analysis needs: `headline, keywords, pub_date, document_type, news_desk, section_name, type_of_material, _id, subsection_name`.
 
-The first run reads the columns it needs and saves a smaller file, `nyt_slim.csv.gz`. This takes a few minutes. Later runs load the small file directly.
+To rebuild the `data/` files from the original: download the Kaggle dataset, put `nyt-metadata.csv` in this folder, delete the `data/` folder, and run the notebook (the first step takes a few minutes).
 
 ## How to run
 
